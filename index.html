@@ -795,7 +795,7 @@ html.dark-mode .wchip-past .wlbl{color:#5a5a5a !important}
     </div>
     <span style="font-size:10px;color:#9CA3AF;font-weight:600">Dark</span>
   </div>
-  <div style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom, 20px));left:0;right:0;text-align:center;font-size:10px;color:#9CA3AF;font-family:'DM Sans',sans-serif;letter-spacing:.5px">V-20NOV2026-A2</div>
+  <div style="position:absolute;bottom:calc(20px + env(safe-area-inset-bottom, 20px));left:0;right:0;text-align:center;font-size:10px;color:#9CA3AF;font-family:'DM Sans',sans-serif;letter-spacing:.5px">V-05DEC2026-A5</div>
 </div>
 
 <script>
@@ -1988,7 +1988,21 @@ function _filterAccToCycle(entries){
   return entries.filter(e=>(e.cycleStart||'')===cs);
 }
 
+// Sections temporarily closed to everyone
+document.addEventListener('DOMContentLoaded',()=>{
+  [['btn-performance','perf'],['btn-store-perf','store']].forEach(([id,k])=>{
+    const b=document.getElementById(id); if(!b||!UNDER_CONSTRUCTION[k]) return;
+    b.style.opacity='.55';
+    const inner=b.querySelector('span')||b;
+    const tag=document.createElement('span');
+    tag.textContent='Under Construction';
+    tag.style.cssText='margin-left:auto;font-size:9px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#B45309;background:#FEF3C7;border-radius:999px;padding:3px 8px;white-space:nowrap';
+    inner.appendChild(tag);
+  });
+});
+const UNDER_CONSTRUCTION={perf:true, store:true};
 function launchPerformance(){
+  if(UNDER_CONSTRUCTION.perf){ showToast('Individual Performance · Under Construction'); return; }
   document.getElementById('login-screen').style.display='none';
   document.body.style.overflow='';
   const po=document.getElementById('perf-overlay');po.style.display='';po.classList.add('perf-open');
@@ -3054,7 +3068,7 @@ if(typeof showToast==='undefined'){
 </div>
 <header>
   <div class="hlogo">
-    <div><div class="htitle">Quote Tool</div><div class="hsub">Pricing effective 11/20/2026</div></div>
+    <div><div class="htitle">Quote Tool</div><div class="hsub">Pricing effective 12/4/2026</div></div>
   </div>
   <div style="display:flex;align-items:center;gap:8px">
     <button class="hdr-refresh" onclick="location.reload()" title="Reload page" style="padding:8px 10px;cursor:pointer;font-family:\'DM Sans\';font-size:12px;font-weight:700;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></button>
@@ -3233,7 +3247,7 @@ if(typeof showToast==='undefined'){
     </div>
     <div id="fin-opts" style="display:none">
       <div class="fin-types">
-        <div class="ftype prog on" id="ft-prog" onclick="setFinType('prog')"><div class="fn">Progressive</div><div class="fd">$49.99 today · 10% lease fee + 8.25% tax · No credit check · Flexible payoff</div></div>
+        <div class="ftype prog on" id="ft-prog" onclick="setFinType('prog')"><div class="fn">Progressive</div><div class="fd">$1 today · 10% lease fee + 8.25% tax · No credit check · Flexible payoff</div></div>
         <div class="ftype bread" id="ft-bread" onclick="setFinType('bread')"><div class="fn">Bread Pay</div><div class="fd">$0 down · Finances incl. tax · 24 months</div></div>
       </div>
       <div id="apr-sec" style="display:none">
@@ -3269,7 +3283,7 @@ if(typeof showToast==='undefined'){
 // ============================================================
 // CONSTANTS
 // ============================================================
-const TAX=0.0825,PROG_LEASE_FEE=0.10,PROG_FEE=PROG_LEASE_FEE+TAX,PROG_INIT=49.99,WATCH_PLAN=10,WATCH_ACT=25,TABLET_PLAN=15,ACT_FEE=25,SIM_FEE=10,INTL_CALL=10,HS_ADD=10;
+const TAX=0.0825,PROG_LEASE_FEE=0.10,PROG_FEE=PROG_LEASE_FEE+TAX,PROG_INIT=1,WATCH_PLAN=10,WATCH_ACT=25,TABLET_PLAN=15,ACT_FEE=25,SIM_FEE=10,INTL_CALL=10,HS_ADD=10;
 
 const SKEIWATCHES=[
   {id:'skei_c35',n:'Skeiwatch C35',price:99.99},
@@ -3290,12 +3304,12 @@ const PLANS=[
 // promoReq = plan needed for promo pricing. sw/nw/up = promo price. sw_o/nw_o/up_o = other plan price (null = same as promo / not available)
 const PHONES=[
   // Apple
-  {id:'i15_128',  n:'iPhone 15 128GB',           sw:349.99,  nw:449.99,  up:629.99,  sw_o:449.99, nw_o:549.99, up_o:629.99,  frp:629.99,  brand:'Apple',    promoReq:'supreme', maxLines:2},
-  {id:'i16e_128', n:'iPhone 16e 128GB',          sw:0,       nw:49.99,   up:599.99,  sw_o:149.99, nw_o:199.99, up_o:599.99,  frp:599.99,  brand:'Apple',    promoReq:'supreme', maxLines:2},
-  {id:'i16e_256', n:'iPhone 16e 256GB',          sw:0,   nw:49.99,  up:699.99,  sw_o:199.99, nw_o:249.99, up_o:699.99,  frp:699.99,  brand:'Apple',    promoReq:'supreme', maxLines:2},
-  {id:'i16e_512', n:'iPhone 16e 512GB',          sw:0,   nw:49.99,  up:899.99,  sw_o:249.99, nw_o:299.99, up_o:899.99,  frp:899.99,  brand:'Apple',    promoReq:'supreme', maxLines:2},
-  {id:'i17e_256', n:'iPhone 17e 256GB',          sw:99.99,  nw:199.99,  up:699.99,  sw_o:499.99, nw_o:599.99, up_o:699.99,  frp:699.99,  brand:'Apple',    promoReq:'supreme', maxLines:2},
-  {id:'i17e_512', n:'iPhone 17e 512GB',          sw:599.99,  nw:699.99,  up:899.99,  sw_o:699.99, nw_o:799.99, up_o:899.99,  frp:899.99,  brand:'Apple',    promoReq:'supreme', maxLines:2},
+  {id:'i15_128',  n:'iPhone 15 128GB',           sw:349.99,  nw:449.99,  up:629.99,  sw_o:449.99, nw_o:549.99, up_o:629.99,  frp:629.99,  brand:'Apple',    promoReq:'supreme', maxLines:4},
+  {id:'i16e_128', n:'iPhone 16e 128GB',          sw:49.99,       nw:199.99,   up:599.99,  sw_o:199.99, nw_o:299.99, up_o:599.99,  frp:599.99,  brand:'Apple',    promoReq:'supreme', maxLines:4},
+  {id:'i16e_256', n:'iPhone 16e 256GB',          sw:149.99,   nw:299.99,  up:699.99,  sw_o:249.99, nw_o:399.99, up_o:699.99,  frp:699.99,  brand:'Apple',    promoReq:'supreme', maxLines:4},
+  {id:'i16e_512', n:'iPhone 16e 512GB',          sw:249.99,   nw:399.99,  up:899.99,  sw_o:399.99, nw_o:499.99, up_o:899.99,  frp:899.99,  brand:'Apple',    promoReq:'supreme', maxLines:4},
+  {id:'i17e_256', n:'iPhone 17e 256GB',          sw:399.99,  nw:499.99,  up:699.99,  sw_o:499.99, nw_o:599.99, up_o:699.99,  frp:699.99,  brand:'Apple',    promoReq:'supreme', maxLines:4},
+  {id:'i17e_512', n:'iPhone 17e 512GB',          sw:599.99,  nw:699.99,  up:899.99,  sw_o:699.99, nw_o:799.99, up_o:899.99,  frp:899.99,  brand:'Apple',    promoReq:'supreme', maxLines:4},
   {id:'i17_256',  n:'iPhone 17 256GB',           sw:929.99,  nw:929.99,  up:929.99,  frp:929.99,  brand:'Apple',    promoReq:'any'},
   {id:'i17_512',  n:'iPhone 17 512GB',           sw:1129.99, nw:1129.99, up:1129.99, frp:1129.99, brand:'Apple',    promoReq:'any'},
   {id:'iair_256', n:'iPhone Air 256GB',          sw:1099.99, nw:1099.99, up:1099.99, frp:1099.99, brand:'Apple',    promoReq:'any'},
@@ -3319,9 +3333,9 @@ const PHONES=[
   // Samsung
   {id:'a16',     n:'Galaxy A16',                 sw:0,       nw:0,       up:79.99,   sw_o:79.99,  nw_o:79.99,  up_o:79.99,   frp:219.99,  brand:'Samsung',  promoReqSw:'supreme', promoReqNw:'supreme', maxLinesNw:4},
   {id:'a17',     n:'Galaxy A17',                 sw:0,       nw:0,         up:99.99,  sw_o:109.99, nw_o:109.99, up_o:99.99,  frp:229.99,  brand:'Samsung',  promoReq:'supreme', maxLinesNw:4},
-  {id:'a37',     n:'Galaxy A37',                 sw:0,   nw:49.99,  up:449.99,  sw_o:249.99, nw_o:249.99, up_o:449.99,  frp:449.99,  brand:'Samsung',  promoReqSw:'supreme', promoReqNw:'supreme', maxLines:4},
+  {id:'a37',     n:'Galaxy A37',                 sw:0,   nw:99.99,  up:449.99,  sw_o:249.99, nw_o:249.99, up_o:449.99,  frp:449.99,  brand:'Samsung',  promoReqSw:'supreme', promoReqNw:'supreme', maxLines:4},
   {id:'a57',     n:'Galaxy A57',                 sw:149.99,  nw:199.99,  up:599.99,  sw_o:299.99, nw_o:299.99, up_o:599.99,  frp:599.99,  brand:'Samsung',  promoReq:'supreme', maxLines:4},
-  {id:'s26fe',   n:'Galaxy S26 FE',              sw:49.99,   nw:149.99,  up:699.99,  sw_o:199.99, nw_o:299.99, up_o:699.99,  frp:699.99,  brand:'Samsung',  promoReq:'supreme', maxLines:4},
+  {id:'s26fe',   n:'Galaxy S26 FE',              sw:199.99,   nw:299.99,  up:699.99,  sw_o:399.99, nw_o:399.99, up_o:699.99,  frp:699.99,  brand:'Samsung',  promoReq:'supreme', maxLines:4},
   {id:'s26',     n:'Galaxy S26',                 sw:499.99,  nw:599.99,  up:999.99,  sw_o:699.99, nw_o:699.99, up_o:999.99,  frp:999.99,  brand:'Samsung',  promoReq:'supreme', maxLines:4},
   {id:'s26u',    n:'Galaxy S26 Ultra',           sw:799.99,  nw:999.99,  up:1399.99, sw_o:1099.99,nw_o:1099.99,up_o:1399.99, frp:1399.99, brand:'Samsung',  promoReq:'supreme'},
   {id:'fold8',   n:'Galaxy Z Fold8',             sw:1399.99, nw:1599.99, up:1899.99, sw_o:1599.99,nw_o:1699.99,up_o:1899.99, frp:1899.99, brand:'Samsung',  promoReq:'supreme'},
@@ -4014,7 +4028,7 @@ function setAPR(r){
 // State: per-card transaction type + device picker state
 let _DL = {
   iphone:   {lt:'switcher', dev:'i16e_128'},   // card 1: 13 or 16e
-  i17e:     {lt:'switcher', dev:'iair_256'},    // card 2: Air / 17 / 17e / 17 Pro Max
+  i17e:     {lt:'switcher', dev:'iair_256'},    // card 2: Air / 17 / 17 Pro Max / 18 Pro Max
   a36:      {lt:'switcher', dev:'a37'},          // card 3: A37/edge/stylus
   hiend:    {lt:'switcher', dev:'razr'},         // card 4: Razr/S26/S26 FE
   budget:   {lt:'new',      dev:'a16'},          // card 5: A16 new preselected (picker: mg26/a16/a17)
@@ -4190,7 +4204,7 @@ function renderDealStrip(){
   $('deal-strip').innerHTML=`
     <div class="deal-card iphone" onclick="launchDeal('iphone')">
       <div class="deal-tag">📱 iPhone Deals</div>
-      ${devPick('iphone',[{id:'i16e_128',lbl:'iPhone 16e'},{id:'i16e_256',lbl:'16e 256GB'},{id:'i15_128',lbl:'iPhone 15'}])}
+      ${devPick('iphone',[{id:'i16e_128',lbl:'iPhone 16e'},{id:'i17e_256',lbl:'iPhone 17e'},{id:'i15_128',lbl:'iPhone 15'}])}
       ${ltRow3('iphone',['var(--warn)',gc,'var(--indigo)'])}
       <div class="deal-price" style="color:${ltColor(c1.lt)}">${fmt(Math.round(c1otd*100)/100)}</div>
       <div class="deal-sub">Supreme UNL · ${c1.lt==='upgrade'?'$90':'$45'} APD · Protect</div>
@@ -4200,7 +4214,7 @@ function renderDealStrip(){
     </div>
     <div class="deal-card iphone" onclick="launchDeal('i17e')">
       <div class="deal-tag">📱 Latest from Apple</div>
-      ${devPick4('i17e',[{id:'iair_256',lbl:'iPhone\nAir'},{id:'i17_256',lbl:'iPhone\n17'},{id:'i17e_256',lbl:'iPhone\n17e'},{id:'i17pm_256',lbl:'17\nPro Max'}])}
+      ${devPick4('i17e',[{id:'iair_256',lbl:'iPhone\nAir'},{id:'i17_256',lbl:'iPhone\n17'},{id:'i17pm_256',lbl:'17\nPro Max'},{id:'i18pm_256',lbl:'18\nPro Max'}])}
       ${ltRow3('i17e',['var(--warn)',gc,'var(--indigo)'])}
       <div class="deal-price" style="color:${ltColor(c2.lt)}">${fmt(Math.round(c2otd*100)/100)}</div>
       <div class="deal-sub">${c2is17e?'Supreme UNL · $90':'$130'} APD · Protect</div>
@@ -4240,7 +4254,7 @@ function renderDealStrip(){
     </div>
     <div class="deal-card select" onclick="launchDeal('select')">
       <div class="deal-tag" style="color:var(--warn)">⭐ Select Unlimited Deals</div>
-      ${devPick('select',[{id:'mgplay',lbl:'g play 2026'},{id:'iconpr',lbl:'Icon Pro 2026'},{id:'iconp',lbl:'Icon Plus 2026'}])}
+      ${devPick('select',[{id:'mgplay',lbl:'g play 2026'},{id:'iconp27',lbl:'Icon Plus 2027'},{id:'iconp',lbl:'Icon Plus 2026'}])}
       ${ltRow2('select',['var(--warn)',gc])}
       <div class="deal-price" style="color:${ltColor(c6.lt)}">${fmt(Math.round(c6otd*100)/100)}</div>
       <div class="deal-sub">${c6name} · $40 Select UNL · Protect</div>
@@ -7728,6 +7742,7 @@ function dsrGrid2Tiles(a,b){ return `<div style="display:grid;grid-template-colu
 
 // ── Launch / Close ──
 function launchStoreDash(){
+  if(UNDER_CONSTRUCTION.store){ showToast('Store Performance · Under Construction'); return; }
   _dsrPrevView='menu';
   _dsrView='store';
   const ls=document.getElementById('login-screen');
@@ -8856,6 +8871,7 @@ function dsrRenderDM(){
 }
 
 function dsrStoreFromDM(id){
+  if(UNDER_CONSTRUCTION.store){ showToast('Store Performance · Under Construction'); return; }
   _dsrPrevView='dm';
   _dsrView='store';
   _dsrStoreId=id;
@@ -8958,7 +8974,7 @@ const STORES = {
     staff:[
       { role:'Retail Sales Consultant', name:'Thalia Gonzalez', phone:'(409) 273-1368', email:'' },
       { role:'Retail Sales Consultant', name:'Evelyn Tellez', phone:'(409) 332-7832', email:'' },
-      { role:'Retail Sales Consultant – Training', name:'Keila Alvarado', phone:'(941) 580-1609', email:'' },
+      { role:'Retail Sales Consultant', name:'Keila Alvarado', phone:'(941) 580-1609', email:'' },
     ],
     security:[
       { label:'Lockbox', val:'2609', sensitive:true },
@@ -9010,7 +9026,7 @@ const STORES = {
     address:'8555 Memorial Blvd, Suite 300, Port Arthur TX 77640',
     leadership:[
       { role:'District Manager', name:'Josue Garcia', phone:'(409) 300-0196', email:'josuegarcia@suncommobile.com' },
-      { role:'Store Manager', name:'Christina Muzquiz', phone:'(409) 300-6620', email:'' },
+      { role:'Store Manager', name:'Josue Sosa', phone:'(409) 433-2172', email:'' },
     ],
     info:[
       { label:'Location ID', val:'80193769' },
@@ -9026,11 +9042,12 @@ const STORES = {
     wifiNote:'Only use "Cricket POS" on Aktivate iPads',
     keys:[
       { name:'Lockbox', count:1, lockbox:true },
-      { name:'Christina Muzquiz', count:1 },
+      { name:'Josue Sosa', count:1 },
       { name:'Bryan Barajas', count:1 },
     ],
     staff:[
       { role:'Retail Sales Consultant', name:'Bryan Barajas', phone:'(409) 300-0903', email:'' },
+      { role:'Retail Sales Consultant', name:'Evelyn Tellez', phone:'(409) 332-7832', email:'' },
     ],
     security:[
       { label:'Lockbox', val:'4376', sensitive:true },
@@ -9046,7 +9063,7 @@ const STORES = {
     address:'4515 N Twin City Hwy, Suite 100B, Port Arthur TX 77642',
     leadership:[
       { role:'District Manager', name:'Josue Garcia', phone:'(409) 300-0196', email:'josuegarcia@suncommobile.com' },
-      { role:'Store Manager', name:'Josue Sosa', phone:'(409) 433-2172', email:'' },
+      { role:'Store Manager', name:'Christina Muzquiz', phone:'(409) 300-6620', email:'' },
     ],
     info:[
       { label:'Location ID', val:'80193752' },
@@ -9062,7 +9079,7 @@ const STORES = {
     wifiNote:'Only use "Cricket POS" on Aktivate iPads',
     keys:[
       { name:'Lockbox', count:3, lockbox:true },
-      { name:'Josue Sosa', count:1 },
+      { name:'Christina Muzquiz', count:1 },
       { name:'Sergio Cardenas', count:1 },
     ],
     staff:[
@@ -9091,8 +9108,8 @@ const STORES = {
       { label:'Mozeus Region Code', val:'807798020361' },
       { label:'Mozeus PIN', val:'qqup' },
       { label:'AC Filter Size', val:'24×24×1' },
-      { label:'Last Filter Change', val:'—' },
-      { label:'Next Change Due', val:'Send to DM' },
+      { label:'Last Filter Change', val:'October 19, 2026' },
+      { label:'Next Change Due', val:'January 19, 2027' },
     ],
     wifi:[{ name:'Cricket Demo', pass:'A10=GR8!' },{ name:'Cricket Guest', pass:'Cricket123' }],
     wifiNote:'Only use "Cricket POS" on Aktivate iPads',
